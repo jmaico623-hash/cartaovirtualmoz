@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A1628;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E3A5F;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fundo -->
+  <rect width="512" height="512" rx="80" fill="url(#grad)"/>
+  
+  <!-- Círculo dourado -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#B89F42" stroke-width="12" opacity="0.3"/>
+  
+  <!-- Cartão -->
+  <rect x="120" y="180" width="272" height="170" rx="20" fill="#B89F42"/>
+  <rect x="120" y="180" width="272" height="170" rx="20" fill="none" stroke="#D4B85C" stroke-width="4"/>
+  
+  <!-- Chip -->
+  <rect x="145" y="220" width="50" height="40" rx="6" fill="#0A1628" opacity="0.8"/>
+  
+  <!-- Ondas NFC -->
+  <path d="M 340 220 Q 360 220 360 240" stroke="#0A1628" stroke-width="6" fill="none" opacity="0.6"/>
+  <path d="M 350 230 Q 375 230 375 255" stroke="#0A1628" stroke-width="6" fill="none" opacity="0.4"/>
+  
+  <!-- Texto CM -->
+  <text x="256" y="390" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#B89F42" text-anchor="middle">CM</text>
+  
+  <!-- Moçambique estrela -->
+  <polygon points="256,420 264,445 290,445 270,460 278,485 256,470 234,485 242,460 222,445 248,445" fill="#B89F42"/>
+</svg>

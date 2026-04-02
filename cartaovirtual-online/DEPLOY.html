@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 CartaMoz - Deploy 24/7</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:linear-gradient(135deg,#0A1628,#1E3A5F);min-height:100vh;padding:2rem;display:flex;align-items:center;justify-content:center}
+.container{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:700px;width:100%}
+.header{background:linear-gradient(135deg,#B89F42,#D4B85C);padding:2rem;text-align:center;color:#0A1628}
+.header h1{font-size:2rem;margin-bottom:.5rem}
+.content{padding:2rem}
+.folder{background:#f8fafc;border:2px dashed #0A1628;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;text-align:center}
+.folder-path{font-family:'Courier New',monospace;font-size:1.1rem;color:#0A1628;font-weight:700;margin:1rem 0}
+.files{text-align:left;margin-top:1rem}
+.file{padding:.5rem;background:#fff;border-radius:6px;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.file-icon{font-size:1.2rem}
+.step{background:#fff;border-left:4px solid #0A1628;padding:1rem;margin-bottom:1rem;border-radius:8px}
+.step-number{display:inline-block;background:#0A1628;color:#fff;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-weight:700;margin-right:.5rem}
+.btn{display:inline-block;background:#0A1628;color:#fff;padding:1rem 2rem;border-radius:12px;text-decoration:none;font-weight:700;margin:1rem .5rem;transition:all .2s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#B89F42,#D4B85C);color:#0A1628}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.success{background:#D1FAE5;border:2px solid #059669;border-radius:12px;padding:1rem;text-align:center;margin:1rem 0}
+.success-icon{font-size:2rem;margin-bottom:.5rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🚀 CartaMoz Online 24/7</h1>
+    <p>Tua pasta está pronta! Segue estes passos:</p>
+  </div>
+  
+  <div class="content">
+    <div class="success">
+      <div class="success-icon">✅</div>
+      <strong>PASTA CRIADA COM SUCESSO!</strong>
+    </div>
+    
+    <div class="folder">
+      <div style="font-size:3rem;margin-bottom:.5rem">📁</div>
+      <div>Localização da pasta:</div>
+      <div class="folder-path">/home/tiih/cartaovirtual-online/</div>
+      <div style="font-size:.85rem;color:#64748B;margin-top:.5rem">✅ Esta pasta já tem todos os arquivos necessários!</div>
+      
+      <div class="files">
+        <div class="file"><span class="file-icon">📄</span> cartaovirtual.html (teu app)</div>
+        <div class="file"><span class="file-icon">📄</span> index.html (para deploy)</div>
+        <div class="file"><span class="file-icon">📄</span> manifest.json (PWA)</div>
+        <div class="file"><span class="file-icon">📄</span> sw.js (Service Worker)</div>
+        <div class="file"><span class="file-icon">📄</span> icon.svg (ícone)</div>
+        <div class="file"><span class="file-icon">📝</span> LEIA-ME.txt (instruções)</div>
+      </div>
+    </div>
+    
+    <h3 style="margin-bottom:1rem;color:#0A1628">🌐 Colocar Online em 3 Passos:</h3>
+    
+    <div class="step">
+      <span class="step-number">1</span>
+      <strong>Abre o Netlify Drop</strong>
+      <p style="margin-top:.5rem;color:#64748B">Clica no botão abaixo para abrir o site de deploy:</p>
+      <a href="https://app.netlify.com/drop" target="_blank" class="btn btn-gold">🌐 Abrir Netlify Drop</a>
+    </div>
+    
+    <div class="step">
+      <span class="step-number">2</span>
+      <strong>Arrasta a Pasta</strong>
+      <p style="margin-top:.5rem;color:#64748B">Arrasta a pasta <strong>/home/tiih/cartaovirtual-online/</strong> para o site do Netlify</p>
+    </div>
+    
+    <div class="step">
+      <span class="step-number">3</span>
+      <strong>Aguarda 30 Segundos</strong>
+      <p style="margin-top:.5rem;color:#64748B">O Netlify vai fazer upload e gerar teu link 24/7!</p>
+    </div>
+    
+    <div style="background:#f0f9ff;border:2px solid #0ea5e9;border-radius:12px;padding:1.5rem;margin:1.5rem 0">
+      <h4 style="color:#0369a1;margin-bottom:.5rem">🔗 Teu Link 24/7 Será:</h4>
+      <div style="background:#fff;padding:1rem;border-radius:8px;font-family:'Courier New',monospace;font-size:1.1rem;text-align:center;color:#0A1628;font-weight:700">
+        https://cartaovirtual-abc123.netlify.app
+      </div>
+      <p style="margin-top:1rem;color:#075985;font-size:.9rem">
+        ✅ Online 24 horas por dia, 7 dias por semana<br>
+        ✅ Acessível de QUALQUER lugar no mundo<br>
+        ✅ Funciona no telemóvel, tablet, computador<br>
+        ✅ 100% grátis para sempre
+      </p>
+    </div>
+    
+    <div style="text-align:center;margin-top:2rem">
+      <a href="https://app.netlify.com/drop" target="_blank" class="btn btn-gold" style="font-size:1.1rem;padding:1.25rem 2.5rem">
+        🚀 INICIAR DEPLOY AGORA
+      </a>
+      <p style="margin-top:1rem;color:#64748B;font-size:.85rem">
+        Demora apenas 2 minutos!
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Abre Netlify automaticamente após 2 segundos
+setTimeout(()=>{
+  if(confirm('Queres abrir o Netlify Drop agora para começar o deploy?')){
+    window.open('https://app.netlify.com/drop', '_blank');
+  }
+}, 2000);
+</script>
+</body>
+</html>

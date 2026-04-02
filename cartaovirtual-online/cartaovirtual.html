@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>CartaMoz - Multi-Moeda</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+    }
+
+    body {
+      background: #f0f2f5;
+      min-height: 100vh
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.1)
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0A1628, #1E3A5F);
+      padding: clamp(1rem, 3vw, 2rem);
+      color: #fff
+    }
+
+    .logo {
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      font-weight: 800
+    }
+
+    .logo b {
+      color: #B89F42
+    }
+
+    .screen {
+      display: none;
+      padding: clamp(1rem, 3vw, 2rem)
+    }
+
+    .screen.active {
+      display: block;
+      animation: f .2s
+    }
+
+    @keyframes f {
+      from {
+        opacity: 0;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      color: #1E293B;
+      margin-bottom: .5rem
+    }
+
+    h3 {
+      font-size: clamp(.875rem, 3vw, 1rem);
+      color: #64748B;
+      margin-bottom: 1rem;
+      font-weight: 400
+    }
+
+    .i {
+      width: 100%;
+      padding: clamp(.75rem, 2vw, 1rem);
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 1rem
+    }
+
+    .i:focus {
+      outline: none;
+      border-color: #0A1628
+    }
+
+    .b {
+      width: 100%;
+      padding: clamp(.75rem, 2vw, 1rem);
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: .5rem;
+      transition: all .1s
+    }
+
+    .b-p {
+      background: #0A1628;
+      color: #fff
+    }
+
+    .b-g {
+      background: linear-gradient(135deg, #B89F42, #D4B85C);
+      color: #0A1628
+    }
+
+    .b-gh {
+      background: #f1f5f9;
+      color: #1E293B
+    }
+
+    .b-r {
+      background: #FEF2F2;
+      color: #DC2626
+    }
+
+    .b:active {
+      transform: scale(.98)
+    }
+
+    .card {
+      background: linear-gradient(135deg, #0A1628, #1E3A5F);
+      border-radius: 16px;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      color: #fff;
+      margin-bottom: 1rem
+    }
+
+    .cn {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      letter-spacing: 2px;
+      text-align: center;
+      margin: 1rem 0
+    }
+
+    .cb {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .bal {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      margin-bottom: 1rem
+    }
+
+    .bal-l {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #64748B
+    }
+
+    .bal-v {
+      font-size: clamp(1.5rem, 5vw, 1.8rem);
+      font-weight: 800;
+      color: #0A1628
+    }
+
+    .g {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(.5rem, 2vw, .75rem);
+      margin-bottom: 1rem
+    }
+
+    .gb {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem);
+      text-align: center;
+      cursor: pointer;
+      transition: all .1s
+    }
+
+    .gb:active {
+      background: #e2e8f0;
+      transform: scale(.98)
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1200px;
+      background: #fff;
+      border-top: 2px solid #e2e8f0;
+      display: flex;
+      padding: .5rem 0;
+      z-index: 100
+    }
+
+    .ni {
+      flex: 1;
+      text-align: center;
+      padding: .5rem;
+      font-size: clamp(.65rem, 2vw, .75rem);
+      color: #94A3B8;
+      cursor: pointer;
+      transition: color .2s
+    }
+
+    .ni.a {
+      color: #0A1628;
+      font-weight: 700
+    }
+
+    .t {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #059669;
+      color: #fff;
+      padding: clamp(.75rem, 2vw, 1rem) clamp(1rem, 3vw, 1.5rem);
+      border-radius: 100px;
+      font-weight: 600;
+      transition: .3s;
+      z-index: 999
+    }
+
+    .t.s {
+      transform: translateX(-50%) translateY(0)
+    }
+
+    .badge {
+      display: inline-block;
+      padding: clamp(.25rem, 1vw, .375rem) clamp(.5rem, 2vw, .75rem);
+      border-radius: 20px;
+      font-size: clamp(.65rem, 2vw, .75rem);
+      font-weight: 600
+    }
+
+    .badge-admin {
+      background: #FEE2E2;
+      color: #991B1B
+    }
+
+    .tx {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem);
+      margin-bottom: .5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .tx-d {
+      font-weight: 600;
+      color: #1E293B;
+      min-width: 120px
+    }
+
+    .tx-da {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #94A3B8;
+      margin-top: .25rem
+    }
+
+    .tx-a {
+      font-weight: 700
+    }
+
+    .tx-a.p {
+      color: #059669
+    }
+
+    .tx-a.n {
+      color: #1E293B
+    }
+
+    .tg {
+      width: 50px;
+      height: 28px;
+      background: #059669;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background .3s
+    }
+
+    .tg.o {
+      background: #CBD5E1
+    }
+
+    .tg::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      transition: .3s
+    }
+
+    .tg.o::after {
+      right: 25px
+    }
+
+    .link {
+      color: #0A1628;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline
+    }
+
+    .er {
+      background: #FEE2E2;
+      border: 1px solid #FECACA;
+      color: #DC2626;
+      padding: clamp(.75rem, 2vw, 1rem);
+      border-radius: 12px;
+      font-size: clamp(.8rem, 2.5vw, .9rem);
+      margin-bottom: 1rem;
+      display: none
+    }
+
+    .er.s {
+      display: block
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: clamp(.5rem, 2vw, .75rem);
+      margin-bottom: 1rem
+    }
+
+    .stat {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem)
+    }
+
+    .stat-l {
+      font-size: clamp(.65rem, 2vw, .75rem);
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    .stat-v {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 800;
+      color: #0A1628;
+      margin-top: .25rem
+    }
+
+    .stat.gold {
+      background: linear-gradient(135deg, #B89F42, #D4B85C);
+      border-color: #B89F42
+    }
+
+    .stat.gold .stat-l,
+    .stat.gold .stat-v {
+      color: #fff
+    }
+
+    .usr {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem);
+      margin-bottom: .5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .usr-av {
+      width: 40px;
+      height: 40px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0A1628;
+      flex-shrink: 0
+    }
+
+    .usr-inf {
+      flex: 1;
+      min-width: 150px
+    }
+
+    .usr-n {
+      font-weight: 600;
+      color: #1E293B
+    }
+
+    .usr-e {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #64748B
+    }
+
+    .usr-r {
+      text-align: right;
+      min-width: 80px
+    }
+
+    .usr-b {
+      font-weight: 700;
+      color: #0A1628
+    }
+
+    .usr-d {
+      font-size: clamp(.65rem, 2vw, .75rem);
+      color: #94A3B8
+    }
+
+    .cfg {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem);
+      margin-bottom: 1rem
+    }
+
+    .cfg-t {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .cfg-l {
+      font-weight: 600;
+      color: #1E293B
+    }
+
+    .cfg-d {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #64748B;
+      margin-top: .25rem
+    }
+
+    .cfg-v {
+      font-weight: 700;
+      color: #0A1628;
+      font-size: clamp(1rem, 3vw, 1.2rem)
+    }
+
+    .alert {
+      background: #FEF3C7;
+      border-left: 4px solid #D97706;
+      padding: clamp(.75rem, 2vw, 1rem);
+      border-radius: 8px;
+      margin-bottom: 1rem
+    }
+
+    .alert-title {
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: .25rem;
+      font-size: clamp(.875rem, 3vw, 1rem)
+    }
+
+    .alert-msg {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #78350F
+    }
+
+    .calc-box {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 2px solid #B89F42;
+      border-radius: 12px;
+      padding: clamp(.75rem, 2vw, 1rem);
+      margin-bottom: 1rem
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: .5rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap
+    }
+
+    .calc-row:last-child {
+      border-bottom: none
+    }
+
+    .calc-label {
+      font-size: clamp(.75rem, 2.5vw, .85rem);
+      color: #64748B
+    }
+
+    .calc-value {
+      font-weight: 700;
+      color: #0A1628;
+      min-width: 100px;
+      text-align: right
+    }
+
+    .calc-value.fee {
+      color: #D97706
+    }
+
+    .calc-value.final {
+      color: #059669;
+      font-size: clamp(1.1rem, 4vw, 1.2rem)
+    }
+
+    .currency-selector {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem
+    }
+
+    .curr-btn {
+      flex: 1;
+      min-width: 80px;
+      padding: .75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .curr-btn.active {
+      border-color: #0A1628;
+      background: #0A1628;
+      color: #fff
+    }
+
+    .currency-flag {
+      font-size: 1.2rem;
+      margin-right: .25rem
+    }
+
+    .multi-currency {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 2px solid #0ea5e9;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem
+    }
+
+    .currency-row {
+      display: flex;
+      justify-content: space-between;
+      padding: .5rem 0;
+      border-bottom: 1px solid #bae6fd
+    }
+
+    .currency-row:last-child {
+      border-bottom: none
+    }
+
+    .currency-name {
+      font-weight: 600;
+      color: #0369a1
+    }
+
+    .currency-value {
+      font-weight: 700;
+      color: #075985
+    }
+
+    .fg label {
+      display: block;
+      font-size: .85rem;
+      color: #64748B;
+      margin-bottom: .5rem;
+      font-weight: 600
+    }
+
+    .fg label span {
+      color: #DC2626
+    }
+
+    .phone-input {
+      display: flex;
+      gap: .5rem
+    }
+
+    .phone-prefix {
+      padding: clamp(.75rem, 2vw, 1rem);
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        padding: 2rem
+      }
+
+      .header {
+        border-radius: 16px 16px 0 0;
+        padding: 2rem
+      }
+
+      .screen {
+        padding: 2rem
+      }
+
+      .nav {
+        position: static;
+        transform: none;
+        border-top: none;
+        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: 2rem
+      }
+
+      .ni {
+        padding: 1rem
+      }
+
+      .g {
+        grid-template-columns: repeat(4, 1fr)
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        max-width: 100%
+      }
+
+      .g {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .tx {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .tx-a {
+        margin-top: .5rem
+      }
+
+      .cfg-t {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .usr {
+        gap: .75rem
+      }
+
+      .usr-r {
+        text-align: left;
+        min-width: auto;
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- LOGIN -->
+    <div class="screen active" id="login">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Bem-vindo! 🇲🇿</h2>
+        <h3>Entra na tua conta</h3>
+        <div class="er" id="login-er"></div>
+        <input class="i" id="email" placeholder="Email" value="">
+        <input class="i" id="pass" type="password" placeholder="Senha">
+        <button class="b b-p" onclick="login()">Entrar</button>
+        <button class="b b-gh" onclick="fillDemo()">Preencher Demo</button>
+        <p style="text-align:center;margin-top:1.5rem;font-size:clamp(.8rem, 2.5vw, .9rem);color:#64748B">Não tens
+          conta? <span class="link" onclick="nav('reg')">Criar conta grátis</span></p>
+      </div>
+    </div>
+
+    <!-- REGISTO -->
+    <div class="screen" id="reg">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Criar Conta</h2>
+        <h3>Preenche os dados correctamente</h3>
+        <div class="er" id="reg-er"></div>
+
+        <div class="fg">
+          <label>Nome Completo <span>*</span></label>
+          <input class="i" id="rg-nome" placeholder="Ex: António Manuel Machava">
+        </div>
+
+        <div class="fg">
+          <label>NUIT (Número de Identificação) <span>*</span></label>
+          <input class="i" id="rg-nuit" placeholder="Ex: 123456789" maxlength="11" type="tel"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          <div style="font-size:.75rem;color:#64748B;margin-top:.25rem">📌 Número Único de Identificação Tributária (10
+            dígitos)</div>
+        </div>
+
+        <div class="fg">
+          <label>Email Válido <span>*</span></label>
+          <input class="i" id="rg-email" type="email" placeholder="Ex: antonio@email.com">
+          <div style="font-size:.75rem;color:#64748B;margin-top:.25rem">📧 Será usado para login e notificações</div>
+        </div>
+
+        <div class="fg">
+          <label>Telemóvel para M-Pesa/e-Mola <span>*</span></label>
+          <div class="phone-input">
+            <span class="phone-prefix">🇲🇿 +258</span>
+            <input class="i" id="rg-tel" type="tel" placeholder="84 000 0000" style="flex:1" maxlength="9"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          </div>
+          <div style="font-size:.75rem;color:#64748B;margin-top:.25rem">📱 Este número será usado para recargas via
+            M-Pesa ou e-Mola</div>
+        </div>
+
+        <div class="fg">
+          <label>Senha (mín. 6 caracteres) <span>*</span></label>
+          <input class="i" id="rg-pass" type="password" placeholder="••••••">
+        </div>
+
+        <div class="fg">
+          <label>Moeda Principal <span>*</span></label>
+          <select class="i" id="rg-currency" style="background:#fff">
+            <option value="USD">🇺🇸 USD - Dólar Americano</option>
+            <option value="MZN">🇲🇿 MZN - Metical Moçambicano</option>
+            <option value="EUR">🇪🇺 EUR - Euro</option>
+            <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+            <option value="ZAR">🇿🇦 ZAR - Rand Sul-Africano</option>
+            <option value="BRL">🇧🇷 BRL - Real Brasileiro</option>
+            <option value="AOA">🇦🇴 AOA - Kwanza Angolano</option>
+            <option value="CVE">🇨🇻 CVE - Escudo Cabo-Verdiano</option>
+            <option value="CNY">🇨🇳 CNY - Yuan Chinês</option>
+          </select>
+        </div>
+
+        <div style="background:#f0f9ff;border:2px solid #0ea5e9;border-radius:12px;padding:1rem;margin-bottom:1rem">
+          <div style="font-weight:600;color:#0369a1;margin-bottom:.5rem">📋 Informações Importantes:</div>
+          <ul style="font-size:.85rem;color:#075985;line-height:1.6;padding-left:1.2rem">
+            <li>NUIT é obrigatório para transacções em Moçambique</li>
+            <li>O email deve ser válido para receber confirmações</li>
+            <li>O telemóvel deve estar registado no M-Pesa ou e-Mola</li>
+            <li>Podes alterar a moeda principal nas configurações</li>
+          </ul>
+        </div>
+
+        <button class="b b-p" onclick="registro()">Criar Conta e Cartão</button>
+        <button class="b b-gh" onclick="nav('login')">Já tenho conta - Entrar</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="screen" id="home">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem"><span>CartaMoz</span><span
+              style="background:#B89F42;padding:.25rem .5rem;border-radius:4px;font-size:clamp(.65rem, 2vw, .75rem)">VIRTUAL</span>
+          </div>
+          <div class="cn">•••• •••• •••• <span id="card-last4">4242</span></div>
+          <div class="cb">
+            <div>
+              <div style="font-size:clamp(.6rem, 2vw, .7rem);opacity:.7">TITULAR</div>
+              <div id="cn">UTILIZADOR</div>
+            </div>
+            <div>
+              <div style="font-size:clamp(.6rem, 2vw, .7rem);opacity:.7">VALIDADE</div>
+              <div>12/27</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MULTI-CURRENCY BALANCES -->
+        <div class="multi-currency" id="multi-currency">
+          <div style="font-weight:700;color:#0369a1;margin-bottom:.75rem">💰 Saldos Disponíveis</div>
+          <div class="currency-row">
+            <span class="currency-name">🇺🇸 USD</span>
+            <span class="currency-value" id="bal-usd">$0.00</span>
+          </div>
+          <div class="currency-row">
+            <span class="currency-name">🇲🇿 MZN</span>
+            <span class="currency-value" id="bal-mzn">0 MT</span>
+          </div>
+          <div class="currency-row">
+            <span class="currency-name">🇪🇺 EUR</span>
+            <span class="currency-value" id="bal-eur">€0.00</span>
+          </div>
+          <div class="currency-row">
+            <span class="currency-name">🇬🇧 GBP</span>
+            <span class="currency-value" id="bal-gbp">£0.00</span>
+          </div>
+          <div class="currency-row">
+            <span class="currency-name">🇨🇳 CNY</span>
+            <span class="currency-value" id="bal-cny">¥0.00</span>
+          </div>
+        </div>
+
+        <div class="bal">
+          <div class="bal-l">Saldo Principal</div>
+          <div class="bal-v"><span id="main-currency">USD</span> <span id="bal">0.00</span></div>
+        </div>
+
+        <div class="g">
+          <div class="gb" onclick="nav('rec')">💰 Recarregar</div>
+          <div class="gb" onclick="nav('card')">💳 Cartão</div>
+          <div class="gb" onclick="nav('tx')">📊 Histórico</div>
+          <div class="gb" onclick="nav('prof')">👤 Perfil</div>
+        </div>
+        <h3 style="margin:1.5rem 0 1rem;font-size:clamp(.875rem, 3vw, 1rem);color:#64748B">Últimas Transacções</h3>
+        <div id="txl"></div>
+      </div>
+    </div>
+
+    <!-- RECHARGE -->
+    <div class="screen" id="rec">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Recarregar</h2>
+        <h3>Escolhe o valor e moeda</h3>
+
+        <div class="alert">
+          <div class="alert-title">⚠️ Taxa de Serviço: 3%</div>
+          <div class="alert-msg">Uma taxa de 3% é cobrada automaticamente sobre o valor da recarga.</div>
+        </div>
+
+        <div class="currency-selector">
+          <button class="curr-btn active" onclick="setRechCurrency('USD')" id="curr-usd"><span
+              class="currency-flag">🇺🇸</span>USD</button>
+          <button class="curr-btn" onclick="setRechCurrency('MZN')" id="curr-mzn"><span
+              class="currency-flag">🇲🇿</span>MZN</button>
+          <button class="curr-btn" onclick="setRechCurrency('EUR')" id="curr-eur"><span
+              class="currency-flag">🇪🇺</span>EUR</button>
+          <button class="curr-btn" onclick="setRechCurrency('CNY')" id="curr-cny"><span
+              class="currency-flag">🇨🇳</span>CNY</button>
+          <button class="curr-btn" onclick="setRechCurrency('ZAR')" id="curr-zar"><span
+              class="currency-flag">🇿🇦</span>ZAR</button>
+        </div>
+
+        <div class="bal" style="text-align:center">
+          <div class="bal-l">Quanto queres receber? (<span id="rech-currency-label">USD</span>)</div>
+          <div class="bal-v" id="ra">0</div>
+          <div style="margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(80px, 1fr));gap:.5rem">
+            <button class="gb" onclick="sr(10)">10</button>
+            <button class="gb" onclick="sr(20)">20</button>
+            <button class="gb" onclick="sr(50)">50</button>
+            <button class="gb" onclick="sr(100)">100</button>
+            <button class="gb" onclick="sr(500)">500</button>
+            <button class="gb" onclick="sr(1000)">1K</button>
+          </div>
+
+          <div class="calc-box" id="calc-box" style="display:none">
+            <div class="calc-row">
+              <span class="calc-label">Valor que queres receber</span>
+              <span class="calc-value" id="calc-receive">0</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Taxa de serviço (3%)</span>
+              <span class="calc-value fee" id="calc-fee">+ 0</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label" style="font-weight:700">Total a pagar</span>
+              <span class="calc-value final" id="calc-total">0</span>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #e2e8f0">
+              <div class="calc-label">Equivalentes em outras moedas</div>
+              <div style="font-size:.85rem;color:#64748B;margin-top:.5rem" id="calc-equivalent"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;padding:clamp(.75rem, 2vw, 1rem);background:#f8fafc;border-radius:12px">
+            <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B">Método de Pagamento</div>
+            <div style="display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap">
+              <button class="gb" id="mp" onclick="sm('mp')"
+                style="flex:1;min-width:120px;background:#EE3524;color:#fff">🇲🇿 M-Pesa</button>
+              <button class="gb" id="em" onclick="sm('em')"
+                style="flex:1;min-width:120px;background:#E31E24;color:#fff">🇲🇿 e-Mola</button>
+            </div>
+            <div style="font-size:.75rem;color:#64748B;margin-top:.5rem">📱 O pagamento será cobrado no número: <strong
+                id="payment-phone">--</strong></div>
+          </div>
+          <button class="b b-g" style="margin-top:1.5rem" onclick="pr()">Confirmar Recarga</button>
+          <button class="b b-gh" onclick="nav('home')">Voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="screen" id="card">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Meu Cartão</h2>
+        <h3>Detalhes do cartão</h3>
+        <div class="card">
+          <div class="cn" id="cf">•••• •••• •••• 4242</div>
+          <div class="cb">
+            <div>
+              <div style="font-size:clamp(.6rem, 2vw, .7rem);opacity:.7">CVV</div>
+              <div id="cvv">•••</div>
+            </div>
+            <div>
+              <div style="font-size:clamp(.6rem, 2vw, .7rem);opacity:.7">Validade</div>
+              <div>12/27</div>
+            </div>
+          </div>
+        </div>
+        <button class="b b-g" onclick="scv()">Ver CVV</button>
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;padding:clamp(.75rem, 2vw, 1rem);background:#f8fafc;border-radius:12px;margin-top:1rem;flex-wrap:wrap;gap:1rem">
+          <div style="flex:1;min-width:200px">
+            <div style="font-weight:600" id="cst">Cartão Activo</div>
+            <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B">Pronto para compras</div>
+          </div>
+          <div class="tg" id="ctg" onclick="tc()"></div>
+        </div>
+        <button class="b b-gh" style="margin-top:1rem" onclick="nav('home')">Voltar</button>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="screen" id="tx">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Histórico</h2>
+        <h3>As tuas transacções</h3>
+        <div id="txa"></div><button class="b b-gh" style="margin-top:1rem" onclick="nav('home')">Voltar</button>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="prof">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Perfil</h2>
+        <h3>Os teus dados</h3>
+        <div style="background:#f8fafc;border-radius:12px;padding:clamp(.75rem, 2vw, 1rem);margin-bottom:1rem">
+          <div style="font-weight:600" id="pn">Utilizador</div>
+          <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B" id="pe">demo@cartamoz.mz</div>
+          <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B;margin-top:.5rem">📱 Telemóvel: <span
+              id="ptel" style="font-weight:600;color:#1E293B">+258 84 000 0000</span></div>
+          <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B;margin-top:.5rem">🆔 NUIT: <span id="p-nuit"
+              style="font-weight:600;color:#1E293B">—</span></div>
+          <div style="font-size:clamp(.75rem, 2.5vw, .85rem);color:#64748B;margin-top:.5rem">💱 Moeda: <span
+              id="p-currency" style="font-weight:700">USD</span></div>
+          <span class="badge" id="prof-badge">Utilizador</span>
+        </div>
+        <div id="admin-link-container" style="display:none">
+          <button class="b b-p" onclick="nav('admin')">👑 Painel Admin</button>
+        </div>
+        <button class="b b-gh" onclick="nav('home')">Voltar</button>
+        <button class="b b-gh" onclick="logout()" style="color:#DC2626">Sair</button>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="screen" id="admin">
+      <div class="header" style="background:linear-gradient(135deg,#DC2626,#991B1B)">
+        <div class="logo">👑 Admin<b>Supremo</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Painel de Controlo</h2>
+        <h3>Visão geral multi-moeda</h3>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-l">Utilizadores</div>
+            <div class="stat-v" id="adm-users">0</div>
+          </div>
+          <div class="stat gold">
+            <div class="stat-l">Receita Total</div>
+            <div class="stat-v" id="adm-rev">0 MZN</div>
+          </div>
+          <div class="stat">
+            <div class="stat-l">Transacções</div>
+            <div class="stat-v" id="adm-txs">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-l">Volume USD</div>
+            <div class="stat-v" id="adm-vol">$0</div>
+          </div>
+        </div>
+        <div class="cfg">
+          <div class="cfg-t">
+            <div>
+              <div class="cfg-l">Taxa de Câmbio (USD)</div>
+              <div class="cfg-d">1 USD = ? MZN</div>
+            </div>
+            <div class="cfg-v" id="cfg-rate">64.00 MZN</div>
+          </div>
+        </div>
+        <div class="cfg">
+          <div class="cfg-t">
+            <div>
+              <div class="cfg-l">Taxa de Serviço</div>
+              <div class="cfg-d">% cobrado por recarga</div>
+            </div>
+            <div class="cfg-v" id="cfg-fee">3%</div>
+          </div>
+        </div>
+        <button class="b b-p" onclick="editConfig()">Editar Configurações</button>
+        <h3 style="margin:1.5rem 0 1rem">Clientes Registados</h3>
+        <div id="usr-list"></div>
+        <h3 style="margin:1.5rem 0 1rem">Transacções Recentes</h3>
+        <div id="adm-tx-list"></div>
+        <button class="b b-gh" style="margin-top:1.5rem" onclick="nav('prof')">Voltar ao Perfil</button>
+      </div>
+    </div>
+
+    <!-- EDIT CONFIG -->
+    <div class="screen" id="edit-cfg">
+      <div class="header">
+        <div class="logo">Carta<b>Moz</b></div>
+      </div>
+      <div style="padding:clamp(1rem, 3vw, 2rem)">
+        <h2>Editar Configurações</h2>
+        <h3>Taxas de câmbio</h3>
+        <div class="er" id="cfg-er"></div>
+        <div class="bal" style="text-align:left">
+          <label style="display:block;font-weight:600;margin-bottom:.5rem">1 USD = ? MZN</label>
+          <input class="i" id="cfg-rate-inp" type="number" step="0.01" value="64.00">
+          <label style="display:block;font-weight:600;margin-bottom:.5rem;margin-top:1rem">Taxa de Serviço (%)</label>
+          <input class="i" id="cfg-fee-inp" type="number" step="0.5" min="0" max="20" value="3">
+          <button class="b b-p" style="margin-top:1.5rem" onclick="saveConfig()">Guardar</button>
+          <button class="b b-gh" onclick="nav('admin')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav" id="nav" style="display:none">
+      <div class="ni a" onclick="nav('home')" id="n-home">🏠<br>Início</div>
+      <div class="ni" onclick="nav('rec')" id="n-rec">💰<br>Recarregar</div>
+      <div class="ni" onclick="nav('card')" id="n-card">💳<br>Cartão</div>
+      <div class="ni" onclick="nav('tx')" id="n-tx">📊<br>Histórico</div>
+      <div class="ni" onclick="nav('prof')" id="n-prof">👤<br>Perfil</div>
+    </div>
+    <div class="t" id="t"></div>
+  </div>
+
+  <script>
+    let b = 0, cf = false, ra = 0, m = 'mp', user = null, cardNum = '4242', rechCurrency = 'USD';
+    let config = JSON.parse(localStorage.getItem('cartamoz_config') || '{"rate":64,"fee":3}');
+    const users = JSON.parse(localStorage.getItem('cartamoz_users') || '[]');
+    const allTxs = JSON.parse(localStorage.getItem('cartamoz_all_txs') || '[]');
+
+    // Taxas de câmbio (base USD) - INCLUINDO YUAN CHINÊS
+    const exchangeRates = { USD: 1, MZN: 64, EUR: 0.92, GBP: 0.79, ZAR: 18.5, BRL: 5.0, AOA: 830, CVE: 101, CNY: 7.24 };
+    const currencySymbols = { USD: '$', MZN: 'MT', EUR: '€', GBP: '£', ZAR: 'R', BRL: 'R$', AOA: 'Kz', CVE: '$', CNY: '¥' };
+    const currencyFlags = { USD: '🇺🇸', MZN: '🇲🇿', EUR: '🇪🇺', GBP: '🇬🇧', ZAR: '🇿🇦', BRL: '🇧🇷', AOA: '🇦🇴', CVE: '🇨🇻', CNY: '🇨🇳' };
+
+    function convert(amount, from, to) {
+      const inUSD = amount / exchangeRates[from];
+      return inUSD * exchangeRates[to];
+    }
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validateNUIT(nuit) {
+      return /^\d{10}$/.test(nuit);
+    }
+
+    function validatePhone(phone) {
+      return /^[88][0-9]{8}$/.test(phone);
+    }
+
+    function init() {
+      if (localStorage.getItem('cartamoz_session')) {
+        user = JSON.parse(localStorage.getItem('cartamoz_session'));
+        showHome();
+        t('Bem-vindo!', 'ok');
+      }
+    }
+
+    function nav(s) {
+      document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+      document.getElementById(s).classList.add('active');
+      if (s !== 'login' && s !== 'reg' && s !== 'admin' && s !== 'edit-cfg') {
+        document.querySelectorAll('.ni').forEach(x => x.classList.remove('a'));
+        document.getElementById('n-' + s).classList.add('a');
+      }
+      if (s === 'admin') loadAdmin();
+    }
+
+    function login() {
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const pass = document.getElementById('pass').value;
+      const er = document.getElementById('login-er');
+
+      if (email === 'admin@cartamoz.mz' && pass === 'admin1234') {
+        user = { nome: 'Administrador', email: email, tel: '+258 84 000 0000', card: '0000', bal: 999999, isAdmin: true, currency: 'USD', nuit: '1234567890' };
+        localStorage.setItem('cartamoz_session', JSON.stringify(user));
+        showHome();
+        t('Bem-vindo Admin Supremo!', 'ok');
+        return;
+      }
+
+      if (email === 'demo@cartamoz.mz' && pass === 'demo1234') {
+        user = { nome: 'Utilizador Demo', email: email, tel: '+258 84 123 4567', card: '4242', bal: 18.75, currency: 'USD', nuit: '1000000000' };
+        localStorage.setItem('cartamoz_session', JSON.stringify(user));
+        showHome();
+        t('Bem-vindo!', 'ok');
+        return;
+      }
+
+      const found = users.find(u => u.email === email && u.pass === pass);
+      if (!found) { er.textContent = 'Email ou senha incorrectos'; er.classList.add('s'); return; }
+
+      user = found;
+      const card = JSON.parse(localStorage.getItem('cartamoz_card_' + user.email) || '{}');
+      user.bal = card.bal || 0;
+      user.card = card.last4 || '4242';
+      user.currency = card.currency || 'USD';
+      localStorage.setItem('cartamoz_session', JSON.stringify(user));
+      showHome();
+      t('Bem-vindo!', 'ok');
+    }
+
+    function fillDemo() {
+      document.getElementById('email').value = 'demo@cartamoz.mz';
+      document.getElementById('pass').value = 'demo1234';
+      t('Demo preenchida!');
+    }
+
+    function registro() {
+      const nome = document.getElementById('rg-nome').value.trim();
+      const nuit = document.getElementById('rg-nuit').value.trim();
+      const tel = document.getElementById('rg-tel').value.trim();
+      const email = document.getElementById('rg-email').value.trim().toLowerCase();
+      const pass = document.getElementById('rg-pass').value;
+      const currency = document.getElementById('rg-currency').value;
+      const er = document.getElementById('reg-er');
+
+      // Validações
+      if (!nome || !nuit || !tel || !email || !pass) { er.textContent = 'Preenche todos os campos obrigatórios'; er.classList.add('s'); return; }
+      if (!validateNUIT(nuit)) { er.textContent = 'NUIT deve ter 10 dígitos'; er.classList.add('s'); return; }
+      if (!validateEmail(email)) { er.textContent = 'Email inválido'; er.classList.add('s'); return; }
+      if (!validatePhone(tel)) { er.textContent = 'Telemóvel deve começar com 84, 85, 86 ou 87 (9 dígitos)'; er.classList.add('s'); return; }
+      if (pass.length < 6) { er.textContent = 'Senha deve ter 6+ caracteres'; er.classList.add('s'); return; }
+      if (users.find(u => u.email === email)) { er.textContent = 'Email já registado'; er.classList.add('s'); return; }
+
+      const newUser = { nome, nuit, tel, email, pass, currency };
+      users.push(newUser);
+      localStorage.setItem('cartamoz_users', JSON.stringify(users));
+
+      const last4 = Math.floor(1000 + Math.random() * 9000).toString();
+      const newCard = { email, last4, bal: 0, cvv: Math.floor(100 + Math.random() * 900).toString(), exp: '12/27', currency };
+      localStorage.setItem('cartamoz_card_' + email, JSON.stringify(newCard));
+      localStorage.setItem('cartamoz_txs_' + email, JSON.stringify([]));
+
+      user = newUser;
+      user.bal = 0;
+      user.card = last4;
+      localStorage.setItem('cartamoz_session', JSON.stringify(user));
+
+      allTxs.unshift({ d: 'Nova conta: ' + nome, a: 0, dt: 'Agora', p: true, email: email, currency, nuit });
+      localStorage.setItem('cartamoz_all_txs', JSON.stringify(allTxs));
+
+      showHome();
+      t('Conta criada! Bem-vindo!', 'ok');
+    }
+
+    function showHome() {
+      document.getElementById('login').classList.remove('active');
+      document.getElementById('reg').classList.remove('active');
+      document.getElementById('home').classList.add('active');
+      document.getElementById('nav').style.display = 'flex';
+
+      document.getElementById('cn').textContent = user.nome.toUpperCase();
+      document.getElementById('pn').textContent = user.nome;
+      document.getElementById('pe').textContent = user.email;
+      document.getElementById('ptel').textContent = user.tel || '+258 84 000 0000';
+      document.getElementById('p-nuit').textContent = user.nuit || '—';
+      document.getElementById('p-currency').textContent = user.currency || 'USD';
+      document.getElementById('card-last4').textContent = user.card || '4242';
+      document.getElementById('cf').textContent = '•••• •••• •••• ' + (user.card || '4242');
+      document.getElementById('main-currency').textContent = user.currency || 'USD';
+      document.getElementById('bal').textContent = (user.bal || 0).toFixed(2);
+      document.getElementById('payment-phone').textContent = '+258 ' + user.tel || '—';
+
+      // Multi-currency balances
+      const bal = user.bal || 0;
+      document.getElementById('bal-usd').textContent = '$' + bal.toFixed(2);
+      document.getElementById('bal-mzn').textContent = (bal * config.rate).toFixed(0) + ' MT';
+      document.getElementById('bal-eur').textContent = '€' + (bal * exchangeRates.EUR).toFixed(2);
+      document.getElementById('bal-gbp').textContent = '£' + (bal * exchangeRates.GBP).toFixed(2);
+      document.getElementById('bal-cny').textContent = '¥' + (bal * exchangeRates.CNY).toFixed(2);
+
+      if (user.isAdmin) {
+        document.getElementById('prof-badge').textContent = 'ADMIN SUPREMO';
+        document.getElementById('prof-badge').className = 'badge badge-admin';
+        document.getElementById('admin-link-container').style.display = 'block';
+      } else {
+        document.getElementById('prof-badge').textContent = 'Utilizador';
+        document.getElementById('prof-badge').className = 'badge';
+        document.getElementById('admin-link-container').style.display = 'none';
+      }
+
+      const userTxs = JSON.parse(localStorage.getItem('cartamoz_txs_' + user.email) || '[]');
+      if (userTxs.length === 0 && user.bal === 0 && !user.isAdmin) {
+        userTxs.push({ d: 'Conta criada', a: 0, dt: 'Agora', p: true, currency: user.currency });
+      }
+      rt(userTxs);
+    }
+
+    function logout() {
+      localStorage.removeItem('cartamoz_session');
+      user = null;
+      document.getElementById('home').classList.remove('active');
+      document.getElementById('login').classList.add('active');
+      document.getElementById('nav').style.display = 'none';
+      document.getElementById('email').value = '';
+      document.getElementById('pass').value = '';
+      t('Sessão terminada');
+    }
+
+    function rt(txList) {
+      const h = txList.map(x => '<div class="tx"><div><div class="tx-d">' + x.d + '</div><div class="tx-da">' + x.dt + '</div></div><div class="tx-a ' + (x.p ? 'p' : 'n') + '">' + (x.p ? '+' : '-') + (currencySymbols[x.currency] || '$') + Math.abs(x.a).toFixed(2) + '</div></div>').join('');
+      document.getElementById('txl').innerHTML = h;
+      document.getElementById('txa').innerHTML = h;
+    }
+
+    function setRechCurrency(curr) {
+      rechCurrency = curr;
+      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('curr-' + curr.toLowerCase()).classList.add('active');
+      document.getElementById('rech-currency-label').textContent = curr;
+      if (ra > 0) updateCalc(ra);
+    }
+
+    function sr(v) {
+      ra = v;
+      document.getElementById('ra').textContent = v.toLocaleString('pt');
+      updateCalc(v);
+    }
+
+    function updateCalc(v) {
+      if (v <= 0) { document.getElementById('calc-box').style.display = 'none'; return; }
+
+      const fee = v * (config.fee / 100);
+      const total = v + fee;
+
+      document.getElementById('calc-receive').textContent = v.toLocaleString('pt') + ' ' + rechCurrency;
+      document.getElementById('calc-fee').textContent = '+ ' + fee.toLocaleString('pt', { minimumFractionDigits: 2 }) + ' ' + rechCurrency;
+      document.getElementById('calc-total').textContent = total.toLocaleString('pt', { minimumFractionDigits: 2 }) + ' ' + rechCurrency;
+
+      // Equivalentes em outras moedas
+      const usd = rechCurrency === 'USD' ? v : v / exchangeRates[rechCurrency];
+      let equiv = '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem">';
+      equiv += '<div>🇺🇸 $' + usd.toFixed(2) + ' USD</div>';
+      equiv += '<div>🇲🇿 ' + (usd * config.rate).toFixed(0) + ' MZN</div>';
+      equiv += '<div>🇪🇺 €' + (usd * exchangeRates.EUR).toFixed(2) + ' EUR</div>';
+      equiv += '<div>🇨🇳 ¥' + (usd * exchangeRates.CNY).toFixed(2) + ' CNY</div>';
+      equiv += '</div>';
+      document.getElementById('calc-equivalent').innerHTML = equiv;
+      document.getElementById('calc-box').style.display = 'block';
+    }
+
+    function sm(x) { m = x; document.getElementById('mp').style.background = m === 'mp' ? '#EE3524' : '#f1f5f9'; document.getElementById('mp').style.color = m === 'mp' ? '#fff' : '#1E293B'; document.getElementById('em').style.background = m === 'em' ? '#E31E24' : '#f1f5f9'; document.getElementById('em').style.color = m === 'em' ? '#fff' : '#1E293B'; }
+
+    function pr() {
+      if (ra < 10) { t('Mínimo: 10 ' + rechCurrency); return; }
+
+      const fee = ra * (config.fee / 100);
+      const total = ra + fee;
+
+      if (!confirm(`⚠️ CONFIRMAÇÃO\n\nValor: ${ra} ${rechCurrency}\nTaxa (3%): ${fee.toFixed(2)} ${rechCurrency}\nTotal: ${total.toFixed(2)} ${rechCurrency}\n\nSerá cobrado no número: +258 ${user.tel}\n\nContinuar?`)) return;
+
+      t('A processar...', 'ok');
+      setTimeout(() => {
+        const usd = rechCurrency === 'USD' ? ra : ra / exchangeRates[rechCurrency];
+        user.bal += usd;
+        localStorage.setItem('cartamoz_session', JSON.stringify(user));
+        const card = JSON.parse(localStorage.getItem('cartamoz_card_' + user.email) || '{}');
+        card.bal = user.bal;
+        localStorage.setItem('cartamoz_card_' + user.email, JSON.stringify(card));
+        document.getElementById('bal').textContent = user.bal.toFixed(2);
+        const userTxs = JSON.parse(localStorage.getItem('cartamoz_txs_' + user.email) || '[]');
+        userTxs.unshift({ d: `Recarga ${m === 'mp' ? 'M-Pesa' : 'e-Mola'} (${ra} ${rechCurrency})`, a: usd, dt: 'Agora', p: true, currency: user.currency });
+        localStorage.setItem('cartamoz_txs_' + user.email, JSON.stringify(userTxs));
+        rt(userTxs);
+        allTxs.unshift({ d: `Recarga ${user.nome}`, a: usd, dt: 'Agora', p: true, email: user.email, fee: fee, currency: user.currency });
+        localStorage.setItem('cartamoz_all_txs', JSON.stringify(allTxs));
+        t(`Recarga de ${ra} ${rechCurrency} confirmada!`, 'ok');
+        ra = 0; document.getElementById('ra').textContent = '0'; document.getElementById('calc-box').style.display = 'none'; nav('home');
+      }, 1500);
+    }
+
+    function scv() { const card = JSON.parse(localStorage.getItem('cartamoz_card_' + user.email) || '{}'); document.getElementById('cvv').textContent = card.cvv || '123'; t('CVV revelado! Oculta em 10s', 'ok'); setTimeout(() => document.getElementById('cvv').textContent = '•••', 10000); }
+    function tc() { cf = !cf; document.getElementById('ctg').classList.toggle('o', cf); document.getElementById('cst').textContent = cf ? 'Cartão Congelado' : 'Cartão Activo'; t(cf ? 'Cartão congelado' : 'Cartão activado', 'ok'); }
+
+    function loadAdmin() {
+      if (!user || !user.isAdmin) { t('Acesso negado!'); nav('prof'); return; }
+      const freshUsers = JSON.parse(localStorage.getItem('cartamoz_users') || '[]');
+      const freshAllTxs = JSON.parse(localStorage.getItem('cartamoz_all_txs') || '[]');
+      const allUsers = [{ nome: 'Utilizador Demo', email: 'demo@cartamoz.mz', nuit: '1000000000', card: { last4: '4242', bal: 18.75, currency: 'USD' } }, { nome: 'Administrador', email: 'admin@cartamoz.mz', nuit: '1234567890', card: { last4: '0000', bal: 999999, currency: 'USD' } }, ...freshUsers.map(u => { const card = JSON.parse(localStorage.getItem('cartamoz_card_' + u.email) || '{}'); return { ...u, card: { last4: card.last4 || '????', bal: card.bal || 0, currency: card.currency || 'USD' } }; })];
+      document.getElementById('adm-users').textContent = allUsers.length;
+      document.getElementById('adm-rev').textContent = freshAllTxs.reduce((s, t) => s + (t.fee || 0), 0).toFixed(2) + ' MZN';
+      document.getElementById('adm-txs').textContent = freshAllTxs.length;
+      document.getElementById('adm-vol').textContent = '$' + freshAllTxs.filter(t => t.p).reduce((s, t) => s + (t.a || 0), 0).toFixed(2);
+      document.getElementById('cfg-rate').textContent = config.rate.toFixed(2) + ' MZN';
+      document.getElementById('cfg-fee').textContent = config.fee + '%';
+      document.getElementById('usr-list').innerHTML = allUsers.map(u => '<div class="usr"><div class="usr-av">' + u.nome.charAt(0).toUpperCase() + '</div><div class="usr-inf"><div class="usr-n">' + u.nome + '</div><div class="usr-e">' + u.email + '</div><div style="font-size:.75rem;color:#64748B">🆔 ' + u.nuit + '</div><div style="font-size:.75rem;color:#64748B">📱 +258 ' + u.tel + '</div><div style="font-size:.75rem;color:#64748B">' + (u.card.currency || 'USD') + '</div></div><div class="usr-r"><div class="usr-b">' + (currencySymbols[u.card.currency] || '$') + (u.card.bal || 0).toFixed(2) + '</div><div class="usr-d">Saldo</div></div></div>').join('') || '<div style="padding:2rem;text-align:center;color:#94A3B8">Nenhum cliente</div>';
+      document.getElementById('adm-tx-list').innerHTML = freshAllTxs.slice(0, 10).map(t => '<div class="tx"><div><div class="tx-d">' + t.d + '</div><div class="tx-da">' + t.dt + '</div></div><div class="tx-a ' + (t.p ? 'p' : 'n') + '">' + (t.p ? '+' : '-') + '$' + Math.abs(t.a).toFixed(2) + '</div></div>').join('') || '<div style="padding:2rem;text-align:center;color:#94A3B8">Nenhuma transacção</div>';
+    }
+
+    function editConfig() { if (!user || !user.isAdmin) { t('Acesso negado!'); return; } document.getElementById('cfg-rate-inp').value = config.rate; document.getElementById('cfg-fee-inp').value = config.fee; nav('edit-cfg'); }
+    function saveConfig() { const rate = parseFloat(document.getElementById('cfg-rate-inp').value); const fee = parseFloat(document.getElementById('cfg-fee-inp').value); const er = document.getElementById('cfg-er'); if (isNaN(rate) || rate < 1) { er.textContent = 'Taxa inválida'; er.classList.add('s'); return; } if (isNaN(fee) || fee < 0 || fee > 20) { er.textContent = 'Taxa 0-20%'; er.classList.add('s'); return; } config = { rate, fee }; localStorage.setItem('cartamoz_config', JSON.stringify(config)); t('Configurações guardadas!', 'ok'); nav('admin'); }
+    function fmt(n) { return n.toLocaleString('pt', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
+    function t(msg, ok) { const e = document.getElementById('t'); e.textContent = msg; e.className = 't s' + (ok ? ' s' : ''); setTimeout(() => e.classList.remove('s'), 3000); }
+    init();
+  </script>
+</body>
+
+</html>

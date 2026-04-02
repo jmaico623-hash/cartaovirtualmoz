@@ -1,0 +1,56 @@
+# 🚀 CARTAO VIRTUAL - ONLINE 24/7
+
+## ✅ PASTA PRONTA PARA DEPLOY!
+
+**Localização:** `/home/tiih/cartaovirtual-online/`
+
+**Arquivos incluídos:**
+- ✅ cartaovirtual.html (teu app)
+- ✅ index.html (para deploy)
+- ✅ manifest.json (PWA)
+- ✅ sw.js (Service Worker)
+- ✅ icon.svg (ícone)
+
+---
+
+## 🌐 COLOCAR ONLINE EM 3 PASSOS:
+
+### **PASSO 1: Abre o Netlify**
+```
+https://app.netlify.com/drop
+```
+
+### **PASSO 2: Arrasta a Pasta**
+```
+/home/tiih/cartaovirtual-online/
+```
+(Arrasta esta pasta para o site do Netlify)
+
+### **PASSO 3: Teu Link 24/7!**
+```
+https://cartaovirtual-abc123.netlify.app
+```
+
+---
+
+## ✅ TEU LINK FUNCIONA:
+
+- ✅ 24 horas por dia
+- ✅ 7 dias por semana
+- ✅ Em QUALQUER lugar do mundo
+- ✅ No telemóvel, tablet, computador
+- ✅ Grátis para sempre
+
+---
+
+## 📱 COMEÇAR AGORA:
+
+1. **Abre:** https://app.netlify.com/drop
+2. **Cria conta grátis** (ou login com Google)
+3. **Arrasta:** /home/tiih/cartaovirtual-online/
+4. **Aguarda:** 30 segundos
+5. **✅ PRONTO!** Link 24/7 gerado!
+
+---
+
+## 🇲🇿 CARTAO VIRTUAL - ONLINE PARA TODO O MUNDO!
